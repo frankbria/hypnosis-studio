@@ -1,8 +1,24 @@
 # Setup required before launch
 
 Things that need a real value from a human before the studio can take money.
-Everything here currently runs on a **stub or a safe default** — nothing is
-broken, but nothing on this list is live either.
+
+> **Production status (read-only check, 2026-11-30):** every value on this list
+> is now **set in production** (`/srv/hypnosis-studio/engine/api.env` on the box
+> that serves hypnosisstudio.app). The Stripe key is a live key, the webhook
+> secret is set (so the early-access path is closed), `PUBLIC_BASE_URL` is
+> `https://hypnosisstudio.app`, the email sender is on `hypnosisstudio.app`,
+> `ACCESS_CODE` has been rotated, and the ElevenLabs key has the User → Read
+> scope. The one item still open is the program samples (#60).
+>
+> What a server check **cannot** see, and a person should confirm in the
+> dashboards: the Stripe account is fully activated with payouts on, a webhook
+> endpoint for `https://hypnosisstudio.app/api/stripe/webhook` exists and
+> subscribes to `checkout.session.completed`, and the sending domain is
+> verified in Resend. An end-to-end live purchase has not yet been run.
+>
+> The rest of this file is kept as the reference for what each value does and
+> how to obtain or replace it. A local checkout still runs on stubs and safe
+> defaults until you fill in your own `.env`.
 
 `.env.example` is the reference for the variables themselves (and a test fails
 if a variable the code reads is missing from it). This file is the shorter
@@ -15,14 +31,15 @@ is a value only a person can obtain, plus one asset that needs a real render.
 
 ## The short version
 
-| What | Variable | Without it |
-|---|---|---|
-| Stripe secret key | `STRIPE_SECRET_KEY` | checkout answers 503; nobody can buy |
-| Stripe webhook secret | `STRIPE_WEBHOOK_SECRET` | payments never start a render |
-| Public URL | `PUBLIC_BASE_URL` | checkout and the delivery email are both disabled |
-| Email provider | `EMAIL_API_KEY`, `EMAIL_FROM` | finished programs are never announced |
-| ElevenLabs scope | (widen the existing key) | the credit preflight is off |
-| Program samples | — | the front page offers a voice clip, not a program (#60) |
+| What | Variable | Without it | Production (2026-11-30) |
+|---|---|---|---|
+| Stripe secret key | `STRIPE_SECRET_KEY` | checkout answers 503; nobody can buy | ✅ set (live key) |
+| Stripe webhook secret | `STRIPE_WEBHOOK_SECRET` | payments never start a render | ✅ set |
+| Public URL | `PUBLIC_BASE_URL` | checkout and the delivery email are both disabled | ✅ `https://hypnosisstudio.app` |
+| Email provider | `EMAIL_API_KEY`, `EMAIL_FROM` | finished programs are never announced | ✅ set (sender on hypnosisstudio.app) |
+| ElevenLabs scope | (widen the existing key) | the credit preflight is off | ✅ User → Read present |
+| Access code rotation | `ACCESS_CODE` | the old code from git history still works | ✅ rotated |
+| Program samples | — | the front page offers a voice clip, not a program (#60) | ❌ still open (#58) |
 
 **Set `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` together.** A secret key
 with no webhook secret takes payments that never render.
@@ -34,8 +51,8 @@ with no webhook secret takes payments that never render.
 | | |
 |---|---|
 | Variable | `STRIPE_SECRET_KEY` |
-| Current value | **unset**, deliberately |
-| Behaviour today | `POST /api/checkout` answers `503 checkout_disabled`; the delivery screen says "Checkout is not open yet." |
+| Production | **set, live key** (checked 2026-11-30) |
+| Behaviour when unset | `POST /api/checkout` answers `503 checkout_disabled`; the delivery screen says "Checkout is not open yet." |
 | Where it goes | `<repo>/.env` locally; the systemd environment in production (see `ENVIRONMENT.md`) |
 
 Both #22 and #23 have shipped, so setting this no longer means taking money for
@@ -58,8 +75,8 @@ To get one:
 | | |
 |---|---|
 | Variable | `STRIPE_WEBHOOK_SECRET` (`whsec_…`) |
-| Current value | **unset** |
-| Behaviour today | `POST /api/stripe/webhook` answers `503 webhook_not_configured`; `POST /api/programs` still accepts `ACCESS_CODE` |
+| Production | **set** (checked 2026-11-30), so the early-access path is closed |
+| Behaviour when unset | `POST /api/stripe/webhook` answers `503 webhook_not_configured`; `POST /api/programs` still accepts `ACCESS_CODE` |
 
 **A different value from `STRIPE_SECRET_KEY`.** This is the credential that
 authorises spending ElevenLabs credits.
@@ -84,8 +101,8 @@ has closed — programs are now bought through checkout." That is deliberate: se
 | | |
 |---|---|
 | Variable | `PUBLIC_BASE_URL` |
-| Current value | **unset** |
-| Behaviour today | checkout stays disabled; a malformed value is also treated as unset, with a log line naming the variable |
+| Production | `https://hypnosisstudio.app` (checked 2026-11-30) |
+| Behaviour when unset | checkout stays disabled; a malformed value is also treated as unset, with a log line naming the variable |
 
 Where Stripe returns the customer after paying or cancelling, e.g.
 `https://hypnosisstudio.app`. Required rather than derived from the request's
@@ -97,7 +114,7 @@ on somebody else's site the instant after paying us.
 | | |
 |---|---|
 | Variable | `PROGRAM_PRICE_CENTS` (default `3900`) |
-| Current value | the documented default, $39.00 |
+| Production | not overridden, so the default, $39.00 (checked 2026-11-30) |
 
 $39 is the agreed ladder from the marketing plan and is what the site displays.
 A test fails if the server default and the displayed `$39` ever disagree, so
@@ -114,8 +131,8 @@ fine; raise it only if real traffic ever approaches it.
 | | |
 |---|---|
 | Variables | `EMAIL_API_KEY`, `EMAIL_FROM` |
-| Current value | **both unset** |
-| Behaviour today | nothing is emailed; each order records `delivery: skipped` and the customer still has their `/program/<id>` page |
+| Production | **both set**, sender on `hypnosisstudio.app` (checked 2026-11-30); confirm the domain shows as verified in Resend |
+| Behaviour when unset | nothing is emailed; each order records `delivery: skipped` and the customer still has their `/program/<id>` page |
 
 A 15–20 minute render means nobody sits on the page, so without this a finished
 program has no way of reaching the person who bought it.
@@ -140,7 +157,7 @@ To get one:
 | | |
 |---|---|
 | Variable | `SUPPORT_EMAIL` (server), `VITE_SUPPORT_EMAIL` (site) |
-| Current value | both default to `frank.bria@pm.me` |
+| Current value | both default to `frank.bria@pm.me`; production sets `SUPPORT_EMAIL` explicitly (checked 2026-11-30) |
 
 Two variables for one address, because the site's copy is inlined by Vite at
 **build** time and the server's is read at **run** time. A test fails if the two
@@ -183,8 +200,11 @@ frontend, and set `RETENTION_PROMISED_DAYS` to match. Longer is always fine.
   so the server can check the remaining plan balance before letting anyone pay.
   A key without the new scope keeps working — the preflight logs the missing
   scope by name and falls back to the local monthly ledger — but the protection
-  it buys is off until you widen it. See `ENVIRONMENT.md`.
+  it buys is off until you widen it. See `ENVIRONMENT.md`. The production key
+  has the scope (checked 2026-11-30).
 - `ACCESS_CODE` — the prototype gate on `POST /api/programs`. Its old value is
-  in git history and must be rotated before the site is public (#32).
+  in git history and had to be rotated before the site went public (#32). The
+  production value no longer matches anything in git history (checked
+  2026-11-30), and with the webhook secret set the gate is closed anyway.
 - `VITE_SUPPORT_EMAIL` — build-time, so changing it means rebuilding the
   frontend. Falls back to a real monitored address.
