@@ -57,7 +57,7 @@ jobs:
         env:
           BOX: ${{ secrets.host }}
         run: |
-          address=$(tailscale ip -4 "$BOX")
+          address=$(tailscale ip -4 "$BOX" 2>/dev/null || true)
           if [ -z "$address" ]; then
             echo "::error::secret 'host' does not resolve to a tailnet address"
             exit 1
