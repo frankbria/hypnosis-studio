@@ -1,10 +1,10 @@
-# Deployment — prod-linode (45.33.41.124)
+# Deployment — frank-prod2-server
 
 > **Environment:** see [ENVIRONMENT.md](ENVIRONMENT.md) for where configuration comes from, which file production reads, and the ElevenLabs key scope.
 
 ## Architecture
 
-Push to `main` → GitHub Actions (environment `production`) → SSH (user `deploy`) → `/srv/hypnosis-studio` → **wait for no render in flight** → `sudo systemctl restart hypnosis-studio` → smoke test on 127.0.0.1:4100.
+Push to `main` → GitHub Actions (environment `production`) → join the tailnet as `tag:ci` → SSH over Tailscale to `frank-prod2-server` (user `deploy`) → `/srv/hypnosis-studio` → **wait for no render in flight** → `sudo systemctl restart hypnosis-studio` → smoke test on 127.0.0.1:4100.
 
 ### The restart gate (`deploy/wait-for-idle.sh`)
 
@@ -93,7 +93,7 @@ files are not on disk.
 
 ## Domain move to hypnosisstudio.app (2026-08-13)
 
-The live domain is now **hypnosisstudio.app** (A record → 45.33.41.124). The
+The live domain is now **hypnosisstudio.app** (A record → frank-prod2-server's public address). The
 vhost is committed at `deploy/nginx-hypnosisstudio.app.conf` rather than living
 only on the box — the previous one could not be reviewed or reconstructed.
 
@@ -114,7 +114,7 @@ new one is confirmed working, so there is always a way back.
 
 ```bash
 # 1. DNS first — this must already resolve, or certbot cannot validate.
-dig +short hypnosisstudio.app          # expect 45.33.41.124
+dig +short hypnosisstudio.app          # expect frank-prod2-server's public address
 
 # 2. Install the vhost (HTTP only at this point).
 sudo cp deploy/nginx-hypnosisstudio.app.conf \
@@ -159,15 +159,24 @@ Environment **`production`** holds the deploy secrets (a `staging` environment a
 
 | Secret | Value |
 |---|---|
-| `host` | `45.33.41.124` |
+| `host` | `frank-prod2-server` (Tailscale MagicDNS name; public SSH is closed) |
 | `user` | `deploy` |
 | `ssh_key` | private key from `C:\Users\frank\.ssh\github_actions_prod` |
 
 The deploy job declares `environment: production` to pick these up; every push to `main` deploys.
 
+The runner reaches the box over Tailscale, as auto-music-studio's does. Before a deploy can succeed:
+
+- **`TS_OAUTH_CLIENT_ID` / `TS_OAUTH_SECRET`** (repository or `production` secrets): a Tailscale OAuth
+  client allowed to create `tag:ci` nodes. The deploy fails at "Require Tailscale credentials" until both exist.
+- **Tailscale SSH policy**: `tag:ci` must be accepted on `tag:prod-server` as user `deploy`, not only `root`.
+- **sudo on the box**: the restart step runs `sudo /bin/systemctl restart hypnosis-studio` and
+  `sudo /bin/systemctl is-active hypnosis-studio` as `deploy`, so `deploy` needs a NOPASSWD sudoers rule for
+  exactly those two commands.
+
 ## Domain
 
-Live domain: **hypnosisstudio.app** — A record → 45.33.41.124, TLS issued by
+Live domain: **hypnosisstudio.app** — A record → frank-prod2-server, TLS issued by
 certbot (nginx plugin). Vhost committed at
 `deploy/nginx-hypnosisstudio.app.conf`.
 
