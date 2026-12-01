@@ -159,7 +159,7 @@ Environment **`production`** holds the deploy secrets (a `staging` environment a
 
 | Secret | Value |
 |---|---|
-| `host` | `frank-prod2-server` (Tailscale MagicDNS name; public SSH is closed) |
+| `host` | `frank-prod2-server` (Tailscale MagicDNS name; the job resolves it to the tailnet address on the runner, because the scp action runs in a container without MagicDNS) |
 | `user` | `deploy` |
 | `ssh_key` | private key from `C:\Users\frank\.ssh\github_actions_prod` |
 

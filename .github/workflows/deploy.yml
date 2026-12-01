@@ -49,6 +49,22 @@ jobs:
           oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
           tags: tag:ci
 
+      # appleboy/scp-action runs in a Docker container, which does not get the
+      # runner's MagicDNS resolver, so a tailnet name would not resolve there.
+      # Resolve it here, where MagicDNS works, and hand every step the address.
+      - name: Resolve the box's tailnet address
+        id: tailnet
+        env:
+          BOX: ${{ secrets.host }}
+        run: |
+          address=$(tailscale ip -4 "$BOX")
+          if [ -z "$address" ]; then
+            echo "::error::secret 'host' does not resolve to a tailnet address"
+            exit 1
+          fi
+          echo "::add-mask::$address"
+          echo "host=$address" >> "$GITHUB_OUTPUT"
+
       # Refuse to reset prod's pre-render (#146).
       #
       # `engine/catalog.json` and `engine/catalog-approvals.json` are tracked in
@@ -64,7 +80,7 @@ jobs:
       - name: Stage the files this deploy could destroy
         uses: appleboy/scp-action@v0.1.7
         with:
-          host: ${{ secrets.host }}
+          host: ${{ steps.tailnet.outputs.host }}
           username: ${{ secrets.user }}
           key: ${{ secrets.ssh_key }}
           source: "engine/catalog.json,engine/catalog-approvals.json,deploy/check-catalog-state.sh"
@@ -79,7 +95,7 @@ jobs:
       - name: Refuse to clobber the pre-render or the listen record
         uses: appleboy/ssh-action@v1.2.0
         with:
-          host: ${{ secrets.host }}
+          host: ${{ steps.tailnet.outputs.host }}
           username: ${{ secrets.user }}
           key: ${{ secrets.ssh_key }}
           script: |
@@ -101,7 +117,7 @@ jobs:
       - name: Copy app + engine to server
         uses: appleboy/scp-action@v0.1.7
         with:
-          host: ${{ secrets.host }}
+          host: ${{ steps.tailnet.outputs.host }}
           username: ${{ secrets.user }}
           key: ${{ secrets.ssh_key }}
           source: "server.js,package.json,engine/**,web/dist/**,deploy/**"
@@ -110,7 +126,7 @@ jobs:
       - name: Restart service and smoke test
         uses: appleboy/ssh-action@v1.2.0
         with:
-          host: ${{ secrets.host }}
+          host: ${{ steps.tailnet.outputs.host }}
           username: ${{ secrets.user }}
           key: ${{ secrets.ssh_key }}
           command_timeout: 30m
