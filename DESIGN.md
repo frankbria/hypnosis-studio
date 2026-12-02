@@ -152,7 +152,7 @@ Healing is darker but never colder: no blue, violet or grey. Only programs marke
 
 ## Cover art
 
-- Five square illustrations in flat shapes: no outlines around the scene, no gradients, no text, no people, and five warm colors each.
+- Five square illustrations in flat shapes: no outlines around the scene, no gradients, no text, no people, and at most five warm colors each.
 - Each shows the program's own image: linked cards, a thread through a labyrinth, a studio, an open gate, lanterns on a river.
 - Covers always sit beside their program's name, so they are decorative: empty `alt`, or `aria-hidden` when inline.
 - The play button sits at the bottom right. Keep anything important out of that corner.
