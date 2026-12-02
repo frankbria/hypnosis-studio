@@ -22,6 +22,45 @@ jobs:
           npm --prefix web ci
           npm --prefix web run build
 
+      # The server accepts SSH only from the tailnet, so the runner joins it (#189).
+      - name: Connect to Tailscale
+        uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4.4.0
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+          log-mode: quiet
+
+      # The copy and ssh steps run in Docker containers, which do not use the
+      # tailnet's DNS and so cannot resolve a machine name. Resolve it here, on
+      # the runner, and hand them the address.
+      #
+      # Then wait for the server to answer: a runner that has just joined is not
+      # known to every machine at once, and an early connection is refused. Not
+      # the action's own `ping` input, whose output carries the server's
+      # addresses into this public repo's logs.
+      - name: Find the server on the tailnet
+        id: server
+        env:
+          SERVER: ${{ secrets.host }}
+        run: |
+          for _ in $(seq 12); do
+            if ip=$(tailscale ip -4 "$SERVER" 2>/dev/null) && [ -n "$ip" ]; then
+              echo "::add-mask::$ip"
+              if tailscale ping -c 1 --until-direct=false --timeout 5s "$ip" >/dev/null 2>&1; then
+                echo "ip=$ip" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+            fi
+            sleep 5
+          done
+          if [ -n "$ip" ]; then
+            echo "::error::The server is on the tailnet but did not answer. Check that it is online."
+          else
+            echo "::error::The HOST secret does not name a machine this runner can see on the tailnet. Check that it is the machine's Tailscale name, and that the tailnet policy lets tag:ci reach it."
+          fi
+          exit 1
+
       # Refuse to reset prod's pre-render (#146).
       #
       # `engine/catalog.json` and `engine/catalog-approvals.json` are tracked in
@@ -37,7 +76,7 @@ jobs:
       - name: Stage the files this deploy could destroy
         uses: appleboy/scp-action@v0.1.7
         with:
-          host: ${{ secrets.host }}
+          host: ${{ steps.server.outputs.ip }}
           username: ${{ secrets.user }}
           key: ${{ secrets.ssh_key }}
           source: "engine/catalog.json,engine/catalog-approvals.json,deploy/check-catalog-state.sh"
@@ -52,7 +91,7 @@ jobs:
       - name: Refuse to clobber the pre-render or the listen record
         uses: appleboy/ssh-action@v1.2.0
         with:
-          host: ${{ secrets.host }}
+          host: ${{ steps.server.outputs.ip }}
           username: ${{ secrets.user }}
           key: ${{ secrets.ssh_key }}
           script: |
@@ -74,7 +113,7 @@ jobs:
       - name: Copy app + engine to server
         uses: appleboy/scp-action@v0.1.7
         with:
-          host: ${{ secrets.host }}
+          host: ${{ steps.server.outputs.ip }}
           username: ${{ secrets.user }}
           key: ${{ secrets.ssh_key }}
           source: "server.js,package.json,engine/**,web/dist/**,deploy/**"
@@ -83,7 +122,7 @@ jobs:
       - name: Restart service and smoke test
         uses: appleboy/ssh-action@v1.2.0
         with:
-          host: ${{ secrets.host }}
+          host: ${{ steps.server.outputs.ip }}
           username: ${{ secrets.user }}
           key: ${{ secrets.ssh_key }}
           command_timeout: 30m

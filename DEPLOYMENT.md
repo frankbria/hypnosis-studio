@@ -1,10 +1,28 @@
-# Deployment — prod-linode (45.33.41.124)
+# Deployment
+
+Production moved to a new server on 2026-12-01. Its name and addresses are in the operator's private infrastructure runbook, not here: this repository is public.
 
 > **Environment:** see [ENVIRONMENT.md](ENVIRONMENT.md) for where configuration comes from, which file production reads, and the ElevenLabs key scope.
 
 ## Architecture
 
-Push to `main` → GitHub Actions (environment `production`) → SSH (user `deploy`) → `/srv/hypnosis-studio` → **wait for no render in flight** → `sudo systemctl restart hypnosis-studio` → smoke test on 127.0.0.1:4100.
+Push to `main` → GitHub Actions (environment `production`) → join the tailnet → SSH (user `deploy`) → `/srv/hypnosis-studio` → **wait for no render in flight** → `sudo systemctl restart hypnosis-studio` → smoke test on 127.0.0.1:4100.
+
+### How the runner reaches the server
+
+SSH is closed to the public internet. The deploy job joins the tailnet as `tag:ci`
+for the length of the run, looks up the server's tailnet address from the `HOST`
+secret, and connects to that.
+
+- `HOST` is the server's bare Tailscale machine name, not a public DNS name.
+- The OAuth client needs the `auth_keys` scope and the tag `tag:ci`.
+- The tailnet policy must let `tag:ci` reach the server on port 22. If the server
+  runs Tailscale SSH, the policy also needs an `ssh` rule that accepts `tag:ci` as
+  the user `deploy`; in that case the policy, not `SSH_KEY`, decides who gets in.
+
+If "Find the server on the tailnet" fails, the name or the policy is wrong. If that
+passes and the next step times out or is refused, look at the port 22 rule, the
+`ssh` rule, then the key.
 
 ### The restart gate (`deploy/wait-for-idle.sh`)
 
@@ -79,7 +97,7 @@ files are not on disk.
 
 - **App:** Node 24 (`/usr/local/bin/node` → `/opt/node-v24.11.1`), systemd unit `hypnosis-studio.service`, env `PORT=4100`, binds loopback only
 - **Edge:** nginx vhost `/etc/nginx/sites-available/hypnosis-studio` → `proxy_pass http://127.0.0.1:4100`
-- **Firewall (UFW):** only 22/80/443 public; the app port stays loopback-only. Shared server — do not touch other vhosts/services.
+- **Firewall (UFW):** only 80/443 public, and SSH only over Tailscale; the app port stays loopback-only. Shared server — do not touch other vhosts/services.
 
 ## Server changes made (2026-07-21, all additive)
 
@@ -93,7 +111,7 @@ files are not on disk.
 
 ## Domain move to hypnosisstudio.app (2026-08-13)
 
-The live domain is now **hypnosisstudio.app** (A record → 45.33.41.124). The
+The live domain is now **hypnosisstudio.app**. The
 vhost is committed at `deploy/nginx-hypnosisstudio.app.conf` rather than living
 only on the box — the previous one could not be reviewed or reconstructed.
 
@@ -114,7 +132,7 @@ new one is confirmed working, so there is always a way back.
 
 ```bash
 # 1. DNS first — this must already resolve, or certbot cannot validate.
-dig +short hypnosisstudio.app          # expect 45.33.41.124
+dig +short hypnosisstudio.app          # expect the server's public address
 
 # 2. Install the vhost (HTTP only at this point).
 sudo cp deploy/nginx-hypnosisstudio.app.conf \
@@ -159,7 +177,8 @@ Environment **`production`** holds the deploy secrets (a `staging` environment a
 
 | Secret | Value |
 |---|---|
-| `host` | `45.33.41.124` |
+| `host` | the server's Tailscale machine name |
+| `TS_OAUTH_CLIENT_ID`, `TS_OAUTH_SECRET` | Tailscale OAuth client the runner joins the tailnet with |
 | `user` | `deploy` |
 | `ssh_key` | private key from `C:\Users\frank\.ssh\github_actions_prod` |
 
@@ -167,7 +186,7 @@ The deploy job declares `environment: production` to pick these up; every push t
 
 ## Domain
 
-Live domain: **hypnosisstudio.app** — A record → 45.33.41.124, TLS issued by
+Live domain: **hypnosisstudio.app** — TLS issued by
 certbot (nginx plugin). Vhost committed at
 `deploy/nginx-hypnosisstudio.app.conf`.
 
