@@ -269,7 +269,9 @@ def build_catalog(programs: list, approvals: dict, generated_at: str) -> dict:
     if catalog["fullListenProblems"]:
         for p in catalog["programs"]:
             p["publishable"] = False
-            p["blockers"] = p["blockers"] + catalog["fullListenProblems"]
+            # A partial run carries over entries that already hold these.
+            p["blockers"] = p["blockers"] + [
+                b for b in catalog["fullListenProblems"] if b not in p["blockers"]]
     # Derived here rather than in the frontend so there is one implementation of
     # "which length do we quote" and it lives next to the rule it enforces. The
     # web build reads this key straight out of the committed file; a second

@@ -271,6 +271,13 @@ def test_a_partial_run_keeps_the_programs_it_did_not_touch():
                       {"key": "river__female", "v": "kept"}]
 
 
+def test_a_partial_run_does_not_repeat_a_blocker_on_a_program_it_kept():
+    first = catalog.build_catalog([program()], catalog.empty_approvals(), "t1")
+    again = catalog.build_catalog(first["programs"], catalog.empty_approvals(), "t1")
+    blockers = again["programs"][0]["blockers"]
+    assert len(blockers) == len(set(blockers))
+
+
 def test_a_partial_run_keeps_the_qa_evidence_for_those_programs():
     # Losing the evidence while keeping the verdict is the worse half: the
     # catalog would assert results that nothing records.
