@@ -34,3 +34,6 @@ web/dist/
 # being published. History still contains the earlier commits; removing those
 # would need a rewrite and a force-push, which is a separate decision.
 tasks/
+
+# Local UI audit notes. Anchored: a bare `ui/` would also ignore web/src/components/ui/.
+/ui/
