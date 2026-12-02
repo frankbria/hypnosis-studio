@@ -1,7 +1,578 @@
 {
   "schemaVersion": 1,
-  "generatedAt": null,
-  "programs": [],
+  "generatedAt": "2026-09-12T19:21:38.081893+00:00",
+  "programs": [
+    {
+      "key": "golden_thread__female",
+      "goal": "golden_thread",
+      "goalTitle": "The Golden Thread",
+      "voiceSet": "female",
+      "renderedAt": "2026-09-06T04:22:21.536100+00:00",
+      "tracks": [
+        {
+          "n": 1,
+          "id": "golden_thread_track1",
+          "title": "The Golden Thread - Self Hypnosis",
+          "phase": "Foundation",
+          "durationSec": 803.0,
+          "wav": "golden_thread__female/golden_thread_track1.wav",
+          "mp3": "golden_thread__female/golden_thread_track1.mp3"
+        },
+        {
+          "n": 2,
+          "id": "golden_thread_track2",
+          "title": "The Golden Thread II - The Deeper Labyrinth",
+          "phase": "Deepening",
+          "durationSec": 818.0,
+          "wav": "golden_thread__female/golden_thread_track2.wav",
+          "mp3": "golden_thread__female/golden_thread_track2.mp3"
+        },
+        {
+          "n": 3,
+          "id": "golden_thread_track3",
+          "title": "The Golden Thread III - The Torchbearer's Eye",
+          "phase": "Mastery",
+          "durationSec": 788.0,
+          "wav": "golden_thread__female/golden_thread_track3.wav",
+          "mp3": "golden_thread__female/golden_thread_track3.mp3"
+        },
+        {
+          "n": 4,
+          "id": "golden_thread_track4",
+          "title": "The Golden Thread IV - Integration",
+          "phase": "Integration",
+          "durationSec": 433.0,
+          "wav": "golden_thread__female/golden_thread_track4.wav",
+          "mp3": "golden_thread__female/golden_thread_track4.mp3"
+        }
+      ],
+      "totalDurationSec": 2842.0,
+      "qa": {
+        "passed": true,
+        "checkedAt": "2026-09-12T19:21:14.533613+00:00",
+        "problems": []
+      },
+      "approval": null,
+      "publishable": false,
+      "blockers": [
+        "golden_thread__female: no listen recorded \u2014 the owner has not signed this off",
+        "no program has been listened to end to end \u2014 the revised criterion on #58 requires exactly that for one of them"
+      ]
+    },
+    {
+      "key": "golden_thread__male",
+      "goal": "golden_thread",
+      "goalTitle": "The Golden Thread",
+      "voiceSet": "male",
+      "renderedAt": "2026-09-06T04:33:34.304458+00:00",
+      "tracks": [
+        {
+          "n": 1,
+          "id": "golden_thread_track1",
+          "title": "The Golden Thread - Self Hypnosis",
+          "phase": "Foundation",
+          "durationSec": 826.0,
+          "wav": "golden_thread__male/golden_thread_track1.wav",
+          "mp3": "golden_thread__male/golden_thread_track1.mp3"
+        },
+        {
+          "n": 2,
+          "id": "golden_thread_track2",
+          "title": "The Golden Thread II - The Deeper Labyrinth",
+          "phase": "Deepening",
+          "durationSec": 838.0,
+          "wav": "golden_thread__male/golden_thread_track2.wav",
+          "mp3": "golden_thread__male/golden_thread_track2.mp3"
+        },
+        {
+          "n": 3,
+          "id": "golden_thread_track3",
+          "title": "The Golden Thread III - The Torchbearer's Eye",
+          "phase": "Mastery",
+          "durationSec": 816.0,
+          "wav": "golden_thread__male/golden_thread_track3.wav",
+          "mp3": "golden_thread__male/golden_thread_track3.mp3"
+        },
+        {
+          "n": 4,
+          "id": "golden_thread_track4",
+          "title": "The Golden Thread IV - Integration",
+          "phase": "Integration",
+          "durationSec": 447.0,
+          "wav": "golden_thread__male/golden_thread_track4.wav",
+          "mp3": "golden_thread__male/golden_thread_track4.mp3"
+        }
+      ],
+      "totalDurationSec": 2927.0,
+      "qa": {
+        "passed": true,
+        "checkedAt": "2026-09-12T19:21:18.007712+00:00",
+        "problems": []
+      },
+      "approval": null,
+      "publishable": false,
+      "blockers": [
+        "golden_thread__male: no listen recorded \u2014 the owner has not signed this off",
+        "no program has been listened to end to end \u2014 the revised criterion on #58 requires exactly that for one of them"
+      ]
+    },
+    {
+      "key": "inner_studio__female",
+      "goal": "inner_studio",
+      "goalTitle": "The Inner Studio",
+      "voiceSet": "female",
+      "renderedAt": "2026-09-06T04:44:34.216210+00:00",
+      "tracks": [
+        {
+          "n": 1,
+          "id": "inner_studio_track1",
+          "title": "The Inner Studio - Self Hypnosis",
+          "phase": "Foundation",
+          "durationSec": 874.0,
+          "wav": "inner_studio__female/inner_studio_track1.wav",
+          "mp3": "inner_studio__female/inner_studio_track1.mp3"
+        },
+        {
+          "n": 2,
+          "id": "inner_studio_track2",
+          "title": "The Inner Studio II - The Unfinished Works",
+          "phase": "Deepening",
+          "durationSec": 783.0,
+          "wav": "inner_studio__female/inner_studio_track2.wav",
+          "mp3": "inner_studio__female/inner_studio_track2.mp3"
+        },
+        {
+          "n": 3,
+          "id": "inner_studio_track3",
+          "title": "The Inner Studio III - The Chisel Hand",
+          "phase": "Mastery",
+          "durationSec": 780.0,
+          "wav": "inner_studio__female/inner_studio_track3.wav",
+          "mp3": "inner_studio__female/inner_studio_track3.mp3"
+        },
+        {
+          "n": 4,
+          "id": "inner_studio_track4",
+          "title": "The Inner Studio IV - Integration",
+          "phase": "Integration",
+          "durationSec": 420.0,
+          "wav": "inner_studio__female/inner_studio_track4.wav",
+          "mp3": "inner_studio__female/inner_studio_track4.mp3"
+        }
+      ],
+      "totalDurationSec": 2857.0,
+      "qa": {
+        "passed": true,
+        "checkedAt": "2026-09-12T19:21:21.198433+00:00",
+        "problems": []
+      },
+      "approval": null,
+      "publishable": false,
+      "blockers": [
+        "inner_studio__female: no listen recorded \u2014 the owner has not signed this off",
+        "no program has been listened to end to end \u2014 the revised criterion on #58 requires exactly that for one of them"
+      ]
+    },
+    {
+      "key": "inner_studio__male",
+      "goal": "inner_studio",
+      "goalTitle": "The Inner Studio",
+      "voiceSet": "male",
+      "renderedAt": "2026-09-06T04:55:21.735965+00:00",
+      "tracks": [
+        {
+          "n": 1,
+          "id": "inner_studio_track1",
+          "title": "The Inner Studio - Self Hypnosis",
+          "phase": "Foundation",
+          "durationSec": 901.0,
+          "wav": "inner_studio__male/inner_studio_track1.wav",
+          "mp3": "inner_studio__male/inner_studio_track1.mp3"
+        },
+        {
+          "n": 2,
+          "id": "inner_studio_track2",
+          "title": "The Inner Studio II - The Unfinished Works",
+          "phase": "Deepening",
+          "durationSec": 815.0,
+          "wav": "inner_studio__male/inner_studio_track2.wav",
+          "mp3": "inner_studio__male/inner_studio_track2.mp3"
+        },
+        {
+          "n": 3,
+          "id": "inner_studio_track3",
+          "title": "The Inner Studio III - The Chisel Hand",
+          "phase": "Mastery",
+          "durationSec": 789.0,
+          "wav": "inner_studio__male/inner_studio_track3.wav",
+          "mp3": "inner_studio__male/inner_studio_track3.mp3"
+        },
+        {
+          "n": 4,
+          "id": "inner_studio_track4",
+          "title": "The Inner Studio IV - Integration",
+          "phase": "Integration",
+          "durationSec": 439.0,
+          "wav": "inner_studio__male/inner_studio_track4.wav",
+          "mp3": "inner_studio__male/inner_studio_track4.mp3"
+        }
+      ],
+      "totalDurationSec": 2944.0,
+      "qa": {
+        "passed": true,
+        "checkedAt": "2026-09-12T19:21:24.609116+00:00",
+        "problems": []
+      },
+      "approval": null,
+      "publishable": false,
+      "blockers": [
+        "inner_studio__male: no listen recorded \u2014 the owner has not signed this off",
+        "no program has been listened to end to end \u2014 the revised criterion on #58 requires exactly that for one of them"
+      ]
+    },
+    {
+      "key": "open_gate__female",
+      "goal": "open_gate",
+      "goalTitle": "The Open Gate",
+      "voiceSet": "female",
+      "renderedAt": "2026-09-06T05:05:48.364160+00:00",
+      "tracks": [
+        {
+          "n": 1,
+          "id": "open_gate_track1",
+          "title": "The Open Gate - Self Hypnosis",
+          "phase": "Foundation",
+          "durationSec": 780.0,
+          "wav": "open_gate__female/open_gate_track1.wav",
+          "mp3": "open_gate__female/open_gate_track1.mp3"
+        },
+        {
+          "n": 2,
+          "id": "open_gate_track2",
+          "title": "The Open Gate II - The Garden Within",
+          "phase": "Deepening",
+          "durationSec": 780.0,
+          "wav": "open_gate__female/open_gate_track2.wav",
+          "mp3": "open_gate__female/open_gate_track2.mp3"
+        },
+        {
+          "n": 3,
+          "id": "open_gate_track3",
+          "title": "The Open Gate III - The Gate Swings Open",
+          "phase": "Mastery",
+          "durationSec": 781.0,
+          "wav": "open_gate__female/open_gate_track3.wav",
+          "mp3": "open_gate__female/open_gate_track3.mp3"
+        },
+        {
+          "n": 4,
+          "id": "open_gate_track4",
+          "title": "The Open Gate IV - Integration",
+          "phase": "Integration",
+          "durationSec": 420.0,
+          "wav": "open_gate__female/open_gate_track4.wav",
+          "mp3": "open_gate__female/open_gate_track4.mp3"
+        }
+      ],
+      "totalDurationSec": 2761.0,
+      "qa": {
+        "passed": true,
+        "checkedAt": "2026-09-12T19:21:27.700900+00:00",
+        "problems": []
+      },
+      "approval": null,
+      "publishable": false,
+      "blockers": [
+        "open_gate__female: no listen recorded \u2014 the owner has not signed this off",
+        "no program has been listened to end to end \u2014 the revised criterion on #58 requires exactly that for one of them"
+      ]
+    },
+    {
+      "key": "open_gate__male",
+      "goal": "open_gate",
+      "goalTitle": "The Open Gate",
+      "voiceSet": "male",
+      "renderedAt": "2026-09-06T05:16:05.835360+00:00",
+      "tracks": [
+        {
+          "n": 1,
+          "id": "open_gate_track1",
+          "title": "The Open Gate - Self Hypnosis",
+          "phase": "Foundation",
+          "durationSec": 780.0,
+          "wav": "open_gate__male/open_gate_track1.wav",
+          "mp3": "open_gate__male/open_gate_track1.mp3"
+        },
+        {
+          "n": 2,
+          "id": "open_gate_track2",
+          "title": "The Open Gate II - The Garden Within",
+          "phase": "Deepening",
+          "durationSec": 795.0,
+          "wav": "open_gate__male/open_gate_track2.wav",
+          "mp3": "open_gate__male/open_gate_track2.mp3"
+        },
+        {
+          "n": 3,
+          "id": "open_gate_track3",
+          "title": "The Open Gate III - The Gate Swings Open",
+          "phase": "Mastery",
+          "durationSec": 806.0,
+          "wav": "open_gate__male/open_gate_track3.wav",
+          "mp3": "open_gate__male/open_gate_track3.mp3"
+        },
+        {
+          "n": 4,
+          "id": "open_gate_track4",
+          "title": "The Open Gate IV - Integration",
+          "phase": "Integration",
+          "durationSec": 420.0,
+          "wav": "open_gate__male/open_gate_track4.wav",
+          "mp3": "open_gate__male/open_gate_track4.mp3"
+        }
+      ],
+      "totalDurationSec": 2801.0,
+      "qa": {
+        "passed": true,
+        "checkedAt": "2026-09-12T19:21:30.746315+00:00",
+        "problems": []
+      },
+      "approval": null,
+      "publishable": false,
+      "blockers": [
+        "open_gate__male: no listen recorded \u2014 the owner has not signed this off",
+        "no program has been listened to end to end \u2014 the revised criterion on #58 requires exactly that for one of them"
+      ]
+    },
+    {
+      "key": "polymath__female",
+      "goal": "polymath",
+      "goalTitle": "The Polymath Mind",
+      "voiceSet": "female",
+      "renderedAt": "2026-09-06T03:59:32.994282+00:00",
+      "tracks": [
+        {
+          "n": 1,
+          "id": "polymath_track1",
+          "title": "The Polymath Mind - Self Hypnosis",
+          "phase": "Foundation",
+          "durationSec": 824.0,
+          "wav": "polymath__female/polymath_track1.wav",
+          "mp3": "polymath__female/polymath_track1.mp3"
+        },
+        {
+          "n": 2,
+          "id": "polymath_track2",
+          "title": "The Polymath Mind II - The Deep Library",
+          "phase": "Deepening",
+          "durationSec": 804.0,
+          "wav": "polymath__female/polymath_track2.wav",
+          "mp3": "polymath__female/polymath_track2.mp3"
+        },
+        {
+          "n": 3,
+          "id": "polymath_track3",
+          "title": "The Polymath Mind III - The Whispering Index",
+          "phase": "Mastery",
+          "durationSec": 780.0,
+          "wav": "polymath__female/polymath_track3.wav",
+          "mp3": "polymath__female/polymath_track3.mp3"
+        },
+        {
+          "n": 4,
+          "id": "polymath_track4",
+          "title": "The Polymath Mind IV - Integration",
+          "phase": "Integration",
+          "durationSec": 420.0,
+          "wav": "polymath__female/polymath_track4.wav",
+          "mp3": "polymath__female/polymath_track4.mp3"
+        }
+      ],
+      "totalDurationSec": 2828.0,
+      "qa": {
+        "passed": true,
+        "checkedAt": "2026-09-12T19:21:07.648864+00:00",
+        "problems": []
+      },
+      "approval": null,
+      "publishable": false,
+      "blockers": [
+        "polymath__female: no listen recorded \u2014 the owner has not signed this off",
+        "no program has been listened to end to end \u2014 the revised criterion on #58 requires exactly that for one of them"
+      ]
+    },
+    {
+      "key": "polymath__male",
+      "goal": "polymath",
+      "goalTitle": "The Polymath Mind",
+      "voiceSet": "male",
+      "renderedAt": "2026-09-06T04:11:23.888206+00:00",
+      "tracks": [
+        {
+          "n": 1,
+          "id": "polymath_track1",
+          "title": "The Polymath Mind - Self Hypnosis",
+          "phase": "Foundation",
+          "durationSec": 858.0,
+          "wav": "polymath__male/polymath_track1.wav",
+          "mp3": "polymath__male/polymath_track1.mp3"
+        },
+        {
+          "n": 2,
+          "id": "polymath_track2",
+          "title": "The Polymath Mind II - The Deep Library",
+          "phase": "Deepening",
+          "durationSec": 832.0,
+          "wav": "polymath__male/polymath_track2.wav",
+          "mp3": "polymath__male/polymath_track2.mp3"
+        },
+        {
+          "n": 3,
+          "id": "polymath_track3",
+          "title": "The Polymath Mind III - The Whispering Index",
+          "phase": "Mastery",
+          "durationSec": 788.0,
+          "wav": "polymath__male/polymath_track3.wav",
+          "mp3": "polymath__male/polymath_track3.mp3"
+        },
+        {
+          "n": 4,
+          "id": "polymath_track4",
+          "title": "The Polymath Mind IV - Integration",
+          "phase": "Integration",
+          "durationSec": 425.0,
+          "wav": "polymath__male/polymath_track4.wav",
+          "mp3": "polymath__male/polymath_track4.mp3"
+        }
+      ],
+      "totalDurationSec": 2903.0,
+      "qa": {
+        "passed": true,
+        "checkedAt": "2026-09-12T19:21:11.227440+00:00",
+        "problems": []
+      },
+      "approval": null,
+      "publishable": false,
+      "blockers": [
+        "polymath__male: no listen recorded \u2014 the owner has not signed this off",
+        "no program has been listened to end to end \u2014 the revised criterion on #58 requires exactly that for one of them"
+      ]
+    },
+    {
+      "key": "river__female",
+      "goal": "river",
+      "goalTitle": "The River of Renewal",
+      "voiceSet": "female",
+      "renderedAt": "2026-09-06T05:29:13.634372+00:00",
+      "tracks": [
+        {
+          "n": 1,
+          "id": "river_track1",
+          "title": "The River of Renewal - Self Hypnosis",
+          "phase": "Foundation",
+          "durationSec": 921.0,
+          "wav": "river__female/river_track1.wav",
+          "mp3": "river__female/river_track1.mp3"
+        },
+        {
+          "n": 2,
+          "id": "river_track2",
+          "title": "The River of Renewal II - The Night Patrol",
+          "phase": "Deepening",
+          "durationSec": 889.0,
+          "wav": "river__female/river_track2.wav",
+          "mp3": "river__female/river_track2.mp3"
+        },
+        {
+          "n": 3,
+          "id": "river_track3",
+          "title": "The River of Renewal III - The Weaving Cells",
+          "phase": "Mastery",
+          "durationSec": 914.0,
+          "wav": "river__female/river_track3.wav",
+          "mp3": "river__female/river_track3.mp3"
+        },
+        {
+          "n": 4,
+          "id": "river_track4",
+          "title": "The River of Renewal IV - Integration",
+          "phase": "Integration",
+          "durationSec": 420.0,
+          "wav": "river__female/river_track4.wav",
+          "mp3": "river__female/river_track4.mp3"
+        }
+      ],
+      "totalDurationSec": 3144.0,
+      "qa": {
+        "passed": true,
+        "checkedAt": "2026-09-12T19:21:34.339162+00:00",
+        "problems": []
+      },
+      "approval": null,
+      "publishable": false,
+      "blockers": [
+        "river__female: no listen recorded \u2014 the owner has not signed this off",
+        "no program has been listened to end to end \u2014 the revised criterion on #58 requires exactly that for one of them"
+      ]
+    },
+    {
+      "key": "river__male",
+      "goal": "river",
+      "goalTitle": "The River of Renewal",
+      "voiceSet": "male",
+      "renderedAt": "2026-09-06T05:43:37.985401+00:00",
+      "tracks": [
+        {
+          "n": 1,
+          "id": "river_track1",
+          "title": "The River of Renewal - Self Hypnosis",
+          "phase": "Foundation",
+          "durationSec": 955.0,
+          "wav": "river__male/river_track1.wav",
+          "mp3": "river__male/river_track1.mp3"
+        },
+        {
+          "n": 2,
+          "id": "river_track2",
+          "title": "The River of Renewal II - The Night Patrol",
+          "phase": "Deepening",
+          "durationSec": 914.0,
+          "wav": "river__male/river_track2.wav",
+          "mp3": "river__male/river_track2.mp3"
+        },
+        {
+          "n": 3,
+          "id": "river_track3",
+          "title": "The River of Renewal III - The Weaving Cells",
+          "phase": "Mastery",
+          "durationSec": 928.0,
+          "wav": "river__male/river_track3.wav",
+          "mp3": "river__male/river_track3.mp3"
+        },
+        {
+          "n": 4,
+          "id": "river_track4",
+          "title": "The River of Renewal IV - Integration",
+          "phase": "Integration",
+          "durationSec": 420.0,
+          "wav": "river__male/river_track4.wav",
+          "mp3": "river__male/river_track4.mp3"
+        }
+      ],
+      "totalDurationSec": 3217.0,
+      "qa": {
+        "passed": true,
+        "checkedAt": "2026-09-12T19:21:38.081755+00:00",
+        "problems": []
+      },
+      "approval": null,
+      "publishable": false,
+      "blockers": [
+        "river__male: no listen recorded \u2014 the owner has not signed this off",
+        "no program has been listened to end to end \u2014 the revised criterion on #58 requires exactly that for one of them"
+      ]
+    }
+  ],
   "fullListenProblems": [
     "no program has been listened to end to end \u2014 the revised criterion on #58 requires exactly that for one of them"
   ],

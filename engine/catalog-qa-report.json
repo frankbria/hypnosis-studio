@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-09-12T19:21:38.083460+00:00",
+  "programs": [
+    {
+      "program": "polymath__female",
+      "problems": [],
+      "tracks": [
+        {
+          "id": "polymath_track1",
+          "rmsDb": -19.99999999258671,
+          "wavSeconds": 824.0,
+          "mp3Seconds": 824.0,
+          "mp3Bytes": 6577151,
+          "silentFraction": 0.0036
+        },
+        {
+          "id": "polymath_track2",
+          "rmsDb": -19.99999870203289,
+          "wavSeconds": 804.0,
+          "mp3Seconds": 804.0,
+          "mp3Bytes": 6408071,
+          "silentFraction": 0.0037
+        },
+        {
+          "id": "polymath_track3",
+          "rmsDb": -19.999999314250903,
+          "wavSeconds": 780.0,
+          "mp3Seconds": 780.0,
+          "mp3Bytes": 6160568,
+          "silentFraction": 0.0038
+        },
+        {
+          "id": "polymath_track4",
+          "rmsDb": -19.999995645099556,
+          "wavSeconds": 420.0,
+          "mp3Seconds": 420.0,
+          "mp3Bytes": 3461599,
+          "silentFraction": 0.0071
+        }
+      ]
+    },
+    {
+      "program": "polymath__male",
+      "problems": [],
+      "tracks": [
+        {
+          "id": "polymath_track1",
+          "rmsDb": -20.002194853665564,
+          "wavSeconds": 858.0,
+          "mp3Seconds": 858.0,
+          "mp3Bytes": 7243891,
+          "silentFraction": 0.0035
+        },
+        {
+          "id": "polymath_track2",
+          "rmsDb": -20.00579182285974,
+          "wavSeconds": 832.0,
+          "mp3Seconds": 832.0,
+          "mp3Bytes": 6992065,
+          "silentFraction": 0.0036
+        },
+        {
+          "id": "polymath_track3",
+          "rmsDb": -20.004799043228587,
+          "wavSeconds": 788.0,
+          "mp3Seconds": 788.0,
+          "mp3Bytes": 6476798,
+          "silentFraction": 0.0038
+        },
+        {
+          "id": "polymath_track4",
+          "rmsDb": -20.002583950506416,
+          "wavSeconds": 425.0,
+          "mp3Seconds": 425.0,
+          "mp3Bytes": 3725824,
+          "silentFraction": 0.0071
+        }
+      ]
+    },
+    {
+      "program": "golden_thread__female",
+      "problems": [],
+      "tracks": [
+        {
+          "id": "golden_thread_track1",
+          "rmsDb": -19.999994886348347,
+          "wavSeconds": 803.0,
+          "mp3Seconds": 803.0,
+          "mp3Bytes": 6563568,
+          "silentFraction": 0.0037
+        },
+        {
+          "id": "golden_thread_track2",
+          "rmsDb": -19.999997481989784,
+          "wavSeconds": 818.0,
+          "mp3Seconds": 818.0,
+          "mp3Bytes": 6655290,
+          "silentFraction": 0.0037
+        },
+        {
+          "id": "golden_thread_track3",
+          "rmsDb": -20.000008509567564,
+          "wavSeconds": 788.0,
+          "mp3Seconds": 788.0,
+          "mp3Bytes": 6409014,
+          "silentFraction": 0.0038
+        },
+        {
+          "id": "golden_thread_track4",
+          "rmsDb": -20.00004040697247,
+          "wavSeconds": 433.0,
+          "mp3Seconds": 433.0,
+          "mp3Bytes": 3616855,
+          "silentFraction": 0.0069
+        }
+      ]
+    },
+    {
+      "program": "golden_thread__male",
+      "problems": [],
+      "tracks": [
+        {
+          "id": "golden_thread_track1",
+          "rmsDb": -20.00323503471406,
+          "wavSeconds": 826.0,
+          "mp3Seconds": 826.0,
+          "mp3Bytes": 6996285,
+          "silentFraction": 0.0036
+        },
+        {
+          "id": "golden_thread_track2",
+          "rmsDb": -20.005107058082174,
+          "wavSeconds": 838.0,
+          "mp3Seconds": 838.0,
+          "mp3Bytes": 7116500,
+          "silentFraction": 0.0036
+        },
+        {
+          "id": "golden_thread_track3",
+          "rmsDb": -20.007195450427155,
+          "wavSeconds": 816.0,
+          "mp3Seconds": 816.0,
+          "mp3Bytes": 6869889,
+          "silentFraction": 0.0037
+        },
+        {
+          "id": "golden_thread_track4",
+          "rmsDb": -20.002216490845072,
+          "wavSeconds": 447.0,
+          "mp3Seconds": 447.0,
+          "mp3Bytes": 3984648,
+          "silentFraction": 0.0067
+        }
+      ]
+    },
+    {
+      "program": "inner_studio__female",
+      "problems": [],
+      "tracks": [
+        {
+          "id": "inner_studio_track1",
+          "rmsDb": -20.000025893888242,
+          "wavSeconds": 874.0,
+          "mp3Seconds": 874.0,
+          "mp3Bytes": 6958826,
+          "silentFraction": 0.0034
+        },
+        {
+          "id": "inner_studio_track2",
+          "rmsDb": -20.00000675424104,
+          "wavSeconds": 783.0,
+          "mp3Seconds": 783.0,
+          "mp3Bytes": 6289115,
+          "silentFraction": 0.0038
+        },
+        {
+          "id": "inner_studio_track3",
+          "rmsDb": -19.999997445779513,
+          "wavSeconds": 780.0,
+          "mp3Seconds": 780.0,
+          "mp3Bytes": 6181641,
+          "silentFraction": 0.0038
+        },
+        {
+          "id": "inner_studio_track4",
+          "rmsDb": -19.999999730265124,
+          "wavSeconds": 420.0,
+          "mp3Seconds": 420.0,
+          "mp3Bytes": 3420452,
+          "silentFraction": 0.0071
+        }
+      ]
+    },
+    {
+      "program": "inner_studio__male",
+      "problems": [],
+      "tracks": [
+        {
+          "id": "inner_studio_track1",
+          "rmsDb": -20.004556332797634,
+          "wavSeconds": 901.0,
+          "mp3Seconds": 901.0,
+          "mp3Bytes": 7463129,
+          "silentFraction": 0.0033
+        },
+        {
+          "id": "inner_studio_track2",
+          "rmsDb": -20.007099823026216,
+          "wavSeconds": 815.0,
+          "mp3Seconds": 815.0,
+          "mp3Bytes": 6795008,
+          "silentFraction": 0.0037
+        },
+        {
+          "id": "inner_studio_track3",
+          "rmsDb": -20.00557983526193,
+          "wavSeconds": 789.0,
+          "mp3Seconds": 789.0,
+          "mp3Bytes": 6554068,
+          "silentFraction": 0.0038
+        },
+        {
+          "id": "inner_studio_track4",
+          "rmsDb": -20.004148342049067,
+          "wavSeconds": 439.0,
+          "mp3Seconds": 439.0,
+          "mp3Bytes": 3823931,
+          "silentFraction": 0.0068
+        }
+      ]
+    },
+    {
+      "program": "open_gate__female",
+      "problems": [],
+      "tracks": [
+        {
+          "id": "open_gate_track1",
+          "rmsDb": -19.999996883536713,
+          "wavSeconds": 780.0,
+          "mp3Seconds": 780.0,
+          "mp3Bytes": 6267594,
+          "silentFraction": 0.0038
+        },
+        {
+          "id": "open_gate_track2",
+          "rmsDb": -19.99999788498419,
+          "wavSeconds": 780.0,
+          "mp3Seconds": 780.0,
+          "mp3Bytes": 6296940,
+          "silentFraction": 0.0038
+        },
+        {
+          "id": "open_gate_track3",
+          "rmsDb": -19.999996991676877,
+          "wavSeconds": 781.0,
+          "mp3Seconds": 781.0,
+          "mp3Bytes": 6301128,
+          "silentFraction": 0.0038
+        },
+        {
+          "id": "open_gate_track4",
+          "rmsDb": -19.999999411102426,
+          "wavSeconds": 420.0,
+          "mp3Seconds": 420.0,
+          "mp3Bytes": 3309322,
+          "silentFraction": 0.0071
+        }
+      ]
+    },
+    {
+      "program": "open_gate__male",
+      "problems": [],
+      "tracks": [
+        {
+          "id": "open_gate_track1",
+          "rmsDb": -20.005514751124686,
+          "wavSeconds": 780.0,
+          "mp3Seconds": 780.0,
+          "mp3Bytes": 6588515,
+          "silentFraction": 0.0038
+        },
+        {
+          "id": "open_gate_track2",
+          "rmsDb": -20.006959869188428,
+          "wavSeconds": 795.0,
+          "mp3Seconds": 795.0,
+          "mp3Bytes": 6687907,
+          "silentFraction": 0.0038
+        },
+        {
+          "id": "open_gate_track3",
+          "rmsDb": -20.00503387020773,
+          "wavSeconds": 806.0,
+          "mp3Seconds": 806.0,
+          "mp3Bytes": 6765770,
+          "silentFraction": 0.0037
+        },
+        {
+          "id": "open_gate_track4",
+          "rmsDb": -20.002164948350693,
+          "wavSeconds": 420.0,
+          "mp3Seconds": 420.0,
+          "mp3Bytes": 3510311,
+          "silentFraction": 0.0071
+        }
+      ]
+    },
+    {
+      "program": "river__female",
+      "problems": [],
+      "tracks": [
+        {
+          "id": "river_track1",
+          "rmsDb": -19.99999927231151,
+          "wavSeconds": 921.0,
+          "mp3Seconds": 921.0,
+          "mp3Bytes": 7464237,
+          "silentFraction": 0.0033
+        },
+        {
+          "id": "river_track2",
+          "rmsDb": -19.999998904180583,
+          "wavSeconds": 889.0,
+          "mp3Seconds": 889.0,
+          "mp3Bytes": 7147814,
+          "silentFraction": 0.0034
+        },
+        {
+          "id": "river_track3",
+          "rmsDb": -20.00003306351246,
+          "wavSeconds": 914.0,
+          "mp3Seconds": 914.0,
+          "mp3Bytes": 7381790,
+          "silentFraction": 0.0033
+        },
+        {
+          "id": "river_track4",
+          "rmsDb": -19.999997773310085,
+          "wavSeconds": 420.0,
+          "mp3Seconds": 420.0,
+          "mp3Bytes": 3426017,
+          "silentFraction": 0.0071
+        }
+      ]
+    },
+    {
+      "program": "river__male",
+      "problems": [],
+      "tracks": [
+        {
+          "id": "river_track1",
+          "rmsDb": -20.003890088413264,
+          "wavSeconds": 955.0,
+          "mp3Seconds": 955.0,
+          "mp3Bytes": 8178355,
+          "silentFraction": 0.0031
+        },
+        {
+          "id": "river_track2",
+          "rmsDb": -20.004352115234433,
+          "wavSeconds": 914.0,
+          "mp3Seconds": 914.0,
+          "mp3Bytes": 7714479,
+          "silentFraction": 0.0033
+        },
+        {
+          "id": "river_track3",
+          "rmsDb": -20.002986288436343,
+          "wavSeconds": 928.0,
+          "mp3Seconds": 928.0,
+          "mp3Bytes": 7939777,
+          "silentFraction": 0.0032
+        },
+        {
+          "id": "river_track4",
+          "rmsDb": -20.003401541199747,
+          "wavSeconds": 420.0,
+          "mp3Seconds": 420.0,
+          "mp3Bytes": 3641738,
+          "silentFraction": 0.0071
+        }
+      ]
+    }
+  ]
+}

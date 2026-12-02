@@ -241,14 +241,23 @@ def test_a_corrupt_approvals_file_stops_the_run(tmp_path):
         catalog.load_json(str(path), catalog.empty_approvals())
 
 
-def test_the_committed_catalog_is_the_empty_one_this_module_builds():
+def test_the_committed_catalog_is_what_this_module_builds():
     # The web build imports engine/catalog.json, so its committed shape is a
-    # contract. Drift here is a broken frontend build, not a stale fixture.
+    # contract. Rebuilt from the raw facts and the committed listens, so a
+    # `publishable` flag edited by hand, or a listen recorded without re-running
+    # the driver, fails here rather than reaching a customer.
     with open(os.path.join(ENGINE, "catalog.json"), encoding="utf-8") as f:
         committed = json.load(f)
-    built = catalog.build_catalog([], catalog.empty_approvals(),
-                                  committed["generatedAt"])
-    assert committed == built
+    with open(os.path.join(ENGINE, "catalog-approvals.json"), encoding="utf-8") as f:
+        approvals = json.load(f)
+    listens = catalog.approvals_by_program(approvals)
+    programs = [
+        catalog.build_program(p["goal"], p["goalTitle"], p["voiceSet"], p["tracks"],
+                              p["qa"]["problems"], p["qa"]["checkedAt"],
+                              listens.get(p["key"]), p["renderedAt"])
+        for p in committed["programs"]]
+    assert committed == catalog.build_catalog(
+        programs, approvals, committed["generatedAt"])
 
 
 # ---------------------------------------------------------------- partial runs
@@ -260,6 +269,13 @@ def test_a_partial_run_keeps_the_programs_it_did_not_touch():
     merged = catalog.merge_untouched(fresh, prior, "key")
     assert merged == [{"key": "polymath__male", "v": "new"},
                       {"key": "river__female", "v": "kept"}]
+
+
+def test_a_partial_run_does_not_repeat_a_blocker_on_a_program_it_kept():
+    first = catalog.build_catalog([program()], catalog.empty_approvals(), "t1")
+    again = catalog.build_catalog(first["programs"], catalog.empty_approvals(), "t1")
+    blockers = again["programs"][0]["blockers"]
+    assert len(blockers) == len(set(blockers))
 
 
 def test_a_partial_run_keeps_the_qa_evidence_for_those_programs():
