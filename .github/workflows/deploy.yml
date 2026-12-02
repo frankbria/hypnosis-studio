@@ -22,6 +22,49 @@ jobs:
           npm --prefix web ci
           npm --prefix web run build
 
+      # The production box (frank-prod2-server) accepts SSH only from the
+      # tailnet; public port 22 timed out on every deploy since 2026-10-25.
+      # Named here so a missing credential fails before anything touches the box.
+      - name: Require Tailscale credentials
+        env:
+          TS_OAUTH_CLIENT_ID: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          TS_OAUTH_SECRET: ${{ secrets.TS_OAUTH_SECRET }}
+        run: |
+          missing=0
+          for name in TS_OAUTH_CLIENT_ID TS_OAUTH_SECRET; do
+            if [ -z "${!name}" ]; then
+              echo "::error::$name is not set (repository or production environment secret); see DEPLOYMENT.md"
+              missing=1
+            fi
+          done
+          exit "$missing"
+
+      # Same transport as auto-music-studio's cd.yml: an OAuth client rather
+      # than an auth key, because auth keys expire; the node is ephemeral and
+      # tagged tag:ci, which the tailnet ACL lets reach tag:prod-server.
+      - name: Join the tailnet
+        uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4.4.0
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+
+      # appleboy/scp-action runs in a Docker container, which does not get the
+      # runner's MagicDNS resolver, so a tailnet name would not resolve there.
+      # Resolve it here, where MagicDNS works, and hand every step the address.
+      - name: Resolve the box's tailnet address
+        id: tailnet
+        env:
+          BOX: ${{ secrets.host }}
+        run: |
+          address=$(tailscale ip -4 "$BOX" 2>/dev/null || true)
+          if [ -z "$address" ]; then
+            echo "::error::secret 'host' does not resolve to a tailnet address"
+            exit 1
+          fi
+          echo "::add-mask::$address"
+          echo "host=$address" >> "$GITHUB_OUTPUT"
+
       # Refuse to reset prod's pre-render (#146).
       #
       # `engine/catalog.json` and `engine/catalog-approvals.json` are tracked in
@@ -37,7 +80,7 @@ jobs:
       - name: Stage the files this deploy could destroy
         uses: appleboy/scp-action@v0.1.7
         with:
-          host: ${{ secrets.host }}
+          host: ${{ steps.tailnet.outputs.host }}
           username: ${{ secrets.user }}
           key: ${{ secrets.ssh_key }}
           source: "engine/catalog.json,engine/catalog-approvals.json,deploy/check-catalog-state.sh"
@@ -52,7 +95,7 @@ jobs:
       - name: Refuse to clobber the pre-render or the listen record
         uses: appleboy/ssh-action@v1.2.0
         with:
-          host: ${{ secrets.host }}
+          host: ${{ steps.tailnet.outputs.host }}
           username: ${{ secrets.user }}
           key: ${{ secrets.ssh_key }}
           script: |
@@ -74,7 +117,7 @@ jobs:
       - name: Copy app + engine to server
         uses: appleboy/scp-action@v0.1.7
         with:
-          host: ${{ secrets.host }}
+          host: ${{ steps.tailnet.outputs.host }}
           username: ${{ secrets.user }}
           key: ${{ secrets.ssh_key }}
           source: "server.js,package.json,engine/**,web/dist/**,deploy/**"
@@ -83,7 +126,7 @@ jobs:
       - name: Restart service and smoke test
         uses: appleboy/ssh-action@v1.2.0
         with:
-          host: ${{ secrets.host }}
+          host: ${{ steps.tailnet.outputs.host }}
           username: ${{ secrets.user }}
           key: ${{ secrets.ssh_key }}
           command_timeout: 30m
