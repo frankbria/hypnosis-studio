@@ -82,9 +82,11 @@ ssh prod 'cd /srv/hypnosis-studio/engine &&   venv/bin/python prerender_catalog.
 #    catalog.py calls it "a committed approvals file" for this reason. Nothing
 #    is publishable without it.
 
-# 4. Bring the generated manifest back and commit both files.
+# 4. Bring the generated manifest and its measurements back, and commit all three.
 scp prod:/srv/hypnosis-studio/engine/catalog.json engine/catalog.json
-git commit -- engine/catalog.json engine/catalog-approvals.json
+scp prod:/srv/hypnosis-studio/engine/catalog-qa-report.json engine/catalog-qa-report.json
+git add engine/catalog-qa-report.json
+git commit -- engine/catalog.json engine/catalog-qa-report.json engine/catalog-approvals.json
 
 # 5. Deploy. The gate now passes, because the commit carries what the box has.
 ```
