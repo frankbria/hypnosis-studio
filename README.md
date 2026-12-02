@@ -6,7 +6,7 @@ Configuration: see [ENVIRONMENT.md](ENVIRONMENT.md).
 
 ## Status
 
-Infrastructure is live on prod-linode; the web app is currently a placeholder. See [DEPLOYMENT.md](DEPLOYMENT.md) for the full ops picture.
+Infrastructure is live; the web app is currently a placeholder. See [DEPLOYMENT.md](DEPLOYMENT.md) for the full ops picture.
 
 ## Layout
 
